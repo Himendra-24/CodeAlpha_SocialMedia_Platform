@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - Orbit{% endblock %}
+
+{% block content %}
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg ambient-card-shadow mb-lg">
+    <div class="mb-lg">
+        <h1 class="font-headline-lg text-headline-lg text-on-surface font-bold">Admin Dashboard</h1>
+        <p class="font-body-md text-body-md text-on-surface-variant">Orbit operational statistics, metrics, and user growth trackers.</p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-md mb-lg">
+        <div class="p-md border border-outline-variant rounded-xl bg-surface-container-lowest shadow-sm flex flex-col">
+            <span class="text-xs text-on-surface-variant font-label-md">Total Users</span>
+            <span class="font-headline-lg text-headline-lg text-primary font-bold mt-sm">{{ total_users }}</span>
+        </div>
+        <div class="p-md border border-outline-variant rounded-xl bg-surface-container-lowest shadow-sm flex flex-col">
+            <span class="text-xs text-on-surface-variant font-label-md">Total Posts</span>
+            <span class="font-headline-lg text-headline-lg text-primary font-bold mt-sm">{{ total_posts }}</span>
+        </div>
+        <div class="p-md border border-outline-variant rounded-xl bg-surface-container-lowest shadow-sm flex flex-col">
+            <span class="text-xs text-on-surface-variant font-label-md">Total Comments</span>
+            <span class="font-headline-lg text-headline-lg text-primary font-bold mt-sm">{{ total_comments }}</span>
+        </div>
+        <div class="p-md border border-outline-variant rounded-xl bg-surface-container-lowest shadow-sm flex flex-col">
+            <span class="text-xs text-on-surface-variant font-label-md">Total Likes</span>
+            <span class="font-headline-lg text-headline-lg text-primary font-bold mt-sm">{{ total_likes }}</span>
+        </div>
+    </div>
+</section>
+
+<!-- Detailed Tables section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+    <!-- Latest Registrations -->
+    <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg ambient-card-shadow">
+        <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold mb-md">Latest Registrations</h2>
+        <div class="flex flex-col gap-sm">
+            {% for u in latest_users %}
+            <div class="flex items-center justify-between p-sm border border-outline-variant rounded-xl bg-surface-container-low/35">
+                <a href="{% url 'profiles:profile' username=u.username %}" class="flex items-center gap-md no-underline">
+                    <div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant flex-shrink-0">
+                        {% if u.profile.profile_picture %}
+                        <img alt="{{ u.username }}" class="w-full h-full object-cover" src="{{ u.profile.profile_picture.url }}"/>
+                        {% else %}
+                        <div class="w-full h-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs">{{ u.username|slice:":1"|upper }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-label-md text-label-md font-bold text-on-surface hover:underline">{{ u.username }}</span>
+                        <span class="text-[10px] text-outline">Joined {{ u.date_joined|date:"M d, Y" }}</span>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <p class="text-xs text-on-surface-variant">No registrations found.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Most Active Users -->
+    <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg ambient-card-shadow">
+        <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold mb-md">Most Active Users</h2>
+        <div class="flex flex-col gap-sm">
+            {% for u in top_posters %}
+            <div class="flex items-center justify-between p-sm border border-outline-variant rounded-xl bg-surface-container-low/35">
+                <a href="{% url 'profiles:profile' username=u.username %}" class="flex items-center gap-md no-underline">
+                    <div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant flex-shrink-0">
+                        {% if u.profile.profile_picture %}
+                        <img alt="{{ u.username }}" class="w-full h-full object-cover" src="{{ u.profile.profile_picture.url }}"/>
+                        {% else %}
+                        <div class="w-full h-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs">{{ u.username|slice:":1"|upper }}</div>
+                        {% endif %}
+                    </div>
+                    <span class="font-label-md text-label-md font-bold text-on-surface hover:underline">{{ u.username }}</span>
+                </a>
+                <span class="px-md py-xs bg-primary/10 text-primary font-bold text-xs rounded-full">{{ u.num_posts }} posts</span>
+            </div>
+            {% empty %}
+            <p class="text-xs text-on-surface-variant">No users found.</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>{% block title %}Orbit{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#001849",
+                    "surface-container-low": "#f2f3ff",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#f8f7ff",
+                    "outline": "#727687",
+                    "surface-container-highest": "#dae2fd",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "surface": "#faf8ff",
+                    "on-primary-fixed-variant": "#003fa4",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#b3c5ff",
+                    "tertiary-container": "#6f7274",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#283044",
+                    "surface-dim": "#d2d9f4",
+                    "secondary": "#505f76",
+                    "on-primary": "#ffffff",
+                    "on-background": "#131b2e",
+                    "on-secondary-container": "#54647a",
+                    "secondary-fixed": "#d3e4fe",
+                    "primary-fixed-dim": "#b3c5ff",
+                    "on-tertiary-container": "#f6f8fa",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "on-surface": "#131b2e",
+                    "on-secondary-fixed": "#0b1c30",
+                    "surface-container": "#eaedff",
+                    "on-tertiary-fixed": "#191c1e",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#565a5b",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "primary-fixed": "#dae1ff",
+                    "primary-container": "#0066ff",
+                    "tertiary-fixed": "#e0e3e5",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface-tint": "#0054d6",
+                    "outline-variant": "#c2c6d8",
+                    "background": "#faf8ff",
+                    "secondary-container": "#d0e1fb",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#e2e7ff",
+                    "on-surface-variant": "#424656",
+                    "surface-variant": "#dae2fd",
+                    "primary": "#0050cb",
+                    "surface-bright": "#faf8ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "margin-mobile": "16px",
+                    "unit": "4px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "container-max": "1200px",
+                    "xl": "40px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "headline-sm": ["Geist"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Geist"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        body { background-color: #F8FAFC; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .feed-scroll::-webkit-scrollbar { display: none; }
+        .glass-header { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .ambient-card-shadow { box-shadow: 0px 4px 20px rgba(0,0,0,0.03); }
+        a { text-decoration: none; }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="font-body-md text-on-surface selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+
+{% if user.is_authenticated %}
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/95 dark:bg-inverse-surface/95 backdrop-blur-md border-b border-outline-variant dark:border-outline shadow-sm h-16 glass-header">
+    <div class="flex justify-between items-center px-gutter h-full w-full max-w-container-max mx-auto">
+        <div class="flex items-center gap-lg">
+            <a href="{% url 'core:home' %}" class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary cursor-pointer no-underline">Orbit</a>
+            <form action="{% url 'core:search' %}" method="get" class="hidden md:flex items-center bg-surface-container-low px-md py-xs rounded-full border border-outline-variant transition-all focus-within:border-primary focus-within:ring-1 focus-within:ring-primary w-64">
+                <span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+                <input class="bg-transparent border-none focus:ring-0 text-body-sm w-full ml-sm outline-none" name="q" placeholder="Search..." type="text" value="{{ request.GET.q|default:'' }}"/>
+            </form>
+        </div>
+        <div class="flex items-center gap-md">
+            <a href="{% url 'core:notifications' %}" class="p-sm rounded-full hover:bg-surface-container-low transition-colors cursor-pointer relative block">
+                <span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+                {% if unread_notifications_count > 0 %}
+                <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full"></span>
+                {% endif %}
+            </a>
+            <a href="{% url 'profiles:profile' username=user.username %}" class="w-8 h-8 rounded-full bg-secondary-container overflow-hidden cursor-pointer active:opacity-80 block border border-outline-variant">
+                {% if user.profile.profile_picture %}
+                <img alt="Profile" class="w-full h-full object-cover" src="{{ user.profile.profile_picture.url }}"/>
+                {% else %}
+                <div class="w-full h-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">{{ user.username|slice:":1"|upper }}</div>
+                {% endif %}
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="pt-16 max-w-container-max mx-auto px-margin-mobile md:px-gutter flex gap-lg min-h-screen">
+    <!-- Left Sidebar -->
+    <aside class="h-screen w-64 hidden lg:flex flex-col sticky top-16 border-r border-outline-variant py-md gap-sm">
+        <div class="px-sm mb-lg">
+            <div class="flex items-center gap-sm p-sm mb-md">
+                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-md" style="font-variation-settings: 'FILL' 1;">hub</span>
+                </div>
+                <div>
+                    <h2 class="font-headline-sm text-headline-sm text-primary">Orbit</h2>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Main Hub</p>
+                </div>
+            </div>
+            <a href="{% url 'posts:create' %}" class="w-full py-md px-lg bg-primary text-on-primary rounded-xl font-label-md text-label-md hover:brightness-110 transition-all shadow-sm active:scale-95 text-center block no-underline">
+                Create Post
+            </a>
+        </div>
+        <nav class="flex flex-col gap-xs">
+            <a class="flex items-center gap-md px-md py-sm rounded-lg transition-all duration-200 ease-in-out {% if request.resolver_match.url_name == 'home' %}text-primary font-bold bg-secondary-container/30{% else %}text-on-surface-variant hover:bg-surface-container{% endif %} no-underline" href="{% url 'core:home' %}">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' {% if request.resolver_match.url_name == 'home' %}1{% else %}0{% endif %};">home</span>
+                <span class="font-label-md text-label-md">Home Feed</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm rounded-lg transition-all duration-200 ease-in-out {% if request.resolver_match.url_name == 'notifications' %}text-primary font-bold bg-secondary-container/30{% else %}text-on-surface-variant hover:bg-surface-container{% endif %} no-underline" href="{% url 'core:notifications' %}">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="font-label-md text-label-md">Notifications</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm rounded-lg transition-all duration-200 ease-in-out {% if request.resolver_match.url_name == 'search' %}text-primary font-bold bg-secondary-container/30{% else %}text-on-surface-variant hover:bg-surface-container{% endif %} no-underline" href="{% url 'core:search' %}">
+                <span class="material-symbols-outlined">search</span>
+                <span class="font-label-md text-label-md">Search</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm rounded-lg transition-all duration-200 ease-in-out {% if request.resolver_match.url_name == 'profile' and request.resolver_match.kwargs.username == user.username %}text-primary font-bold bg-secondary-container/30{% else %}text-on-surface-variant hover:bg-surface-container{% endif %} no-underline" href="{% url 'profiles:profile' username=user.username %}">
+                <span class="material-symbols-outlined">person</span>
+                <span class="font-label-md text-label-md">My Profile</span>
+            </a>
+            {% if user.is_staff %}
+            <a class="flex items-center gap-md px-md py-sm rounded-lg transition-all duration-200 ease-in-out {% if request.resolver_match.url_name == 'admin_dashboard' %}text-primary font-bold bg-secondary-container/30{% else %}text-on-surface-variant hover:bg-surface-container{% endif %} no-underline" href="{% url 'core:admin_dashboard' %}">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-label-md text-label-md">Admin Stats</span>
+            </a>
+            {% endif %}
+            <a class="flex items-center gap-md px-md py-sm text-red-500 hover:bg-red-50 rounded-lg transition-all duration-200 ease-in-out no-underline mt-4" href="{% url 'accounts:logout' %}">
+                <span class="material-symbols-outlined">logout</span>
+                <span class="font-label-md text-label-md">Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-full lg:max-w-[640px] py-lg flex flex-col gap-lg">
+        {% if messages %}
+        <div class="space-y-sm">
+            {% for message in messages %}
+            <div class="px-md py-sm rounded-lg border {% if message.tags == 'error' %}bg-red-50 border-red-200 text-red-700{% else %}bg-green-50 border-green-200 text-green-700{% endif %} font-body-sm text-body-sm flex justify-between items-center">
+                <span>{{ message }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="hidden xl:flex flex-col w-80 py-lg gap-lg sticky top-16 h-fit">
+        <!-- Suggested Users -->
+        {% if suggested_users %}
+        <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg ambient-card-shadow">
+            <h2 class="font-headline-sm text-headline-sm mb-lg text-on-surface">Suggested Users</h2>
+            <div class="flex flex-col gap-lg">
+                {% for sug_user in suggested_users %}
+                <div class="flex items-center justify-between">
+                    <a href="{% url 'profiles:profile' username=sug_user.username %}" class="flex items-center gap-md no-underline">
+                        <div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-outline-variant flex-shrink-0">
+                            {% if sug_user.profile.profile_picture %}
+                            <img alt="{{ sug_user.username }}" class="w-full h-full object-cover" src="{{ sug_user.profile.profile_picture.url }}"/>
+                            {% else %}
+                            <div class="w-full h-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">{{ sug_user.username|slice:":1"|upper }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-label-md text-label-md font-bold text-on-surface hover:underline">{{ sug_user.username }}</span>
+                            <span class="font-body-sm text-body-sm text-on-surface-variant max-w-[150px] truncate">{{ sug_user.profile.bio|default:"No bio yet." }}</span>
+                        </div>
+                    </a>
+                    <form action="{% url 'followers:toggle_follow' user_id=sug_user.id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="p-xs text-primary hover:bg-primary-fixed rounded-full transition-colors flex items-center">
+                            <span class="material-symbols-outlined">person_add</span>
+                        </button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Trending Topics -->
+        <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg ambient-card-shadow">
+            <h2 class="font-headline-sm text-headline-sm mb-lg text-on-surface">Trending Topics</h2>
+            <div class="flex flex-col gap-md">
+                <div class="flex flex-col">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">Development • Trending</span>
+                    <span class="font-label-md text-label-md font-bold text-on-surface">#Django6</span>
+                    <span class="font-label-sm text-label-sm text-outline">15.4K Posts</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">Design • Trending</span>
+                    <span class="font-label-md text-label-md font-bold text-on-surface">Executive Minimalist</span>
+                    <span class="font-label-sm text-label-sm text-outline">9.2K Posts</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">Startup • Trending</span>
+                    <span class="font-label-md text-label-md font-bold text-on-surface">Orbit</span>
+                    <span class="font-label-sm text-label-sm text-outline">4.1K Posts</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="px-md">
+            <div class="flex flex-wrap gap-x-md gap-y-xs">
+                <span class="font-label-sm text-label-sm text-outline">About</span>
+                <span class="font-label-sm text-label-sm text-outline">Help Center</span>
+                <span class="font-label-sm text-label-sm text-outline">Privacy & Terms</span>
+            </div>
+            <p class="font-label-sm text-label-sm text-outline mt-md">Orbit © 2026</p>
+        </footer>
+    </aside>
+</div>
+
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 lg:hidden bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline shadow-lg h-16 flex justify-around items-center px-4">
+    <a class="flex flex-col items-center justify-center {% if request.resolver_match.url_name == 'home' %}text-primary{% else %}text-on-surface-variant{% endif %} no-underline" href="{% url 'core:home' %}">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' {% if request.resolver_match.url_name == 'home' %}1{% else %}0{% endif %};">home</span>
+        <span class="font-label-sm text-[10px]">Home</span>
+    </a>
+    <a class="flex flex-col items-center justify-center {% if request.resolver_match.url_name == 'search' %}text-primary{% else %}text-on-surface-variant{% endif %} no-underline" href="{% url 'core:search' %}">
+        <span class="material-symbols-outlined">search</span>
+        <span class="font-label-sm text-[10px]">Search</span>
+    </a>
+    <a class="flex flex-col items-center justify-center {% if request.resolver_match.url_name == 'notifications' %}text-primary{% else %}text-on-surface-variant{% endif %} no-underline" href="{% url 'core:notifications' %}">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="font-label-sm text-[10px]">Alerts</span>
+    </a>
+    <a class="flex flex-col items-center justify-center {% if request.resolver_match.url_name == 'profile' and request.resolver_match.kwargs.username == user.username %}text-primary{% else %}text-on-surface-variant{% endif %} no-underline" href="{% url 'profiles:profile' username=user.username %}">
+        <span class="material-symbols-outlined">person</span>
+        <span class="font-label-sm text-[10px]">Profile</span>
+    </a>
+</nav>
+{% else %}
+    <!-- Unauthenticated container -->
+    <main class="min-h-screen bg-surface flex flex-col justify-center">
+        {% block auth_content %}{% endblock %}
+    </main>
+{% endif %}
+
+<script>
+    // Header shadow scroll effect
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        if (nav) {
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-md');
+                nav.classList.remove('shadow-sm');
+            } else {
+                nav.classList.add('shadow-sm');
+                nav.classList.remove('shadow-md');
+            }
+        }
+    });
+</script>
+</body>
+</html>

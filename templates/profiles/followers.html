@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Followers of {{ profile_user.username }} - Orbit{% endblock %}
+
+{% block content %}
+<div class="mb-sm">
+    <a href="{% url 'profiles:profile' username=profile_user.username %}" class="flex items-center gap-xs text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md no-underline">
+        <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+        Back to Profile
+    </a>
+</div>
+
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg ambient-card-shadow">
+    <div class="mb-lg">
+        <h1 class="font-headline-lg text-headline-lg text-on-surface font-bold">Followers</h1>
+        <p class="font-body-md text-body-md text-on-surface-variant">Users following {{ profile_user.username }}</p>
+    </div>
+
+    <div class="flex flex-col gap-md">
+        {% for follower_rel in followers %}
+        <div class="flex items-center justify-between p-sm border border-outline-variant rounded-xl bg-surface-container-lowest">
+            <a href="{% url 'profiles:profile' username=follower_rel.follower.username %}" class="flex items-center gap-md no-underline">
+                <div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-outline-variant flex-shrink-0">
+                    {% if follower_rel.follower.profile.profile_picture %}
+                    <img alt="{{ follower_rel.follower.username }}" class="w-full h-full object-cover" src="{{ follower_rel.follower.profile.profile_picture.url }}"/>
+                    {% else %}
+                    <div class="w-full h-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">{{ follower_rel.follower.username|slice:":1"|upper }}</div>
+                    {% endif %}
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-label-md text-label-md font-bold text-on-surface hover:underline">{{ follower_rel.follower.username }}</span>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant max-w-[200px] truncate">{{ follower_rel.follower.profile.bio|default:"Developer" }}</span>
+                </div>
+            </a>
+            
+            {% if follower_rel.follower != user %}
+            <form action="{% url 'followers:toggle_follow' user_id=follower_rel.follower.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="px-md py-xs rounded-lg font-label-sm text-label-sm transition-all {% if follower_rel.follower.id in following_ids %}bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container-high{% else %}bg-primary text-on-primary hover:brightness-110{% endif %}">
+                    {% if follower_rel.follower.id in following_ids %}Unfollow{% else %}Follow{% endif %}
+                </button>
+            </form>
+            {% endif %}
+        </div>
+        {% empty %}
+        <div class="text-center py-lg">
+            <span class="material-symbols-outlined text-4xl text-outline mb-xs">group</span>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">No followers yet.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

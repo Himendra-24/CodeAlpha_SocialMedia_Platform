@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #faf8ff;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#001849",
+                    "surface-container-low": "#f2f3ff",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#f8f7ff",
+                    "outline": "#727687",
+                    "surface-container-highest": "#dae2fd",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "surface": "#faf8ff",
+                    "on-primary-fixed-variant": "#003fa4",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#b3c5ff",
+                    "tertiary-container": "#6f7274",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#283044",
+                    "surface-dim": "#d2d9f4",
+                    "secondary": "#505f76",
+                    "on-primary": "#ffffff",
+                    "on-background": "#131b2e",
+                    "on-secondary-container": "#54647a",
+                    "secondary-fixed": "#d3e4fe",
+                    "primary-fixed-dim": "#b3c5ff",
+                    "on-tertiary-container": "#f6f8fa",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "on-surface": "#131b2e",
+                    "on-secondary-fixed": "#0b1c30",
+                    "surface-container": "#eaedff",
+                    "on-tertiary-fixed": "#191c1e",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#565a5b",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "primary-fixed": "#dae1ff",
+                    "primary-container": "#0066ff",
+                    "tertiary-fixed": "#e0e3e5",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface-tint": "#0054d6",
+                    "outline-variant": "#c2c6d8",
+                    "background": "#faf8ff",
+                    "secondary-container": "#d0e1fb",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#e2e7ff",
+                    "on-surface-variant": "#424656",
+                    "surface-variant": "#dae2fd",
+                    "primary": "#0050cb",
+                    "surface-bright": "#faf8ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "margin-mobile": "16px",
+                    "unit": "4px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "container-max": "1200px",
+                    "xl": "40px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "headline-sm": ["Geist"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Geist"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-md border-b border-outline-variant shadow-sm h-16">
+<div class="flex justify-between items-center px-gutter h-full w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">ProNexus</span>
+</div>
+<nav class="hidden md:flex items-center gap-lg h-full">
+<a class="text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low px-3 py-2 rounded-lg transition-colors" href="#">Home</a>
+<a class="text-primary border-b-2 border-primary font-label-md text-label-md px-3 py-2 h-full flex items-center" href="#">Notifications</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low px-3 py-2 rounded-lg transition-colors" href="#">Messages</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low px-3 py-2 rounded-lg transition-colors" href="#">Profile</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full cursor-pointer transition-all" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full cursor-pointer transition-all" data-icon="mail">mail</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full cursor-pointer transition-all" data-icon="account_circle">account_circle</button>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-20 md:pb-8 px-margin-mobile md:px-gutter max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Side Navigation (Desktop Only) -->
+<aside class="hidden lg:flex lg:col-span-3 flex-col gap-sm sticky top-24 h-fit">
+<div class="bg-surface p-md rounded-xl border border-outline-variant/30">
+<div class="flex items-center gap-md mb-lg">
+<img alt="User Profile" class="w-12 h-12 rounded-full object-cover" data-alt="A professional headshot of a software engineer in a modern, sunlit office. He is smiling warmly, wearing a clean charcoal sweater, reflecting a professional and approachable corporate aesthetic with high-key lighting and a soft-focus background of tech gadgets and greenery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-4OdSqtPDHr6iHP6NORAFfPRy3SPdLCY3Df30AbM58HP942X1-3hI5A7bWxOw8uaADvbu3P0zSxFQSIbl9NhHaNPSwNNUlgoof6x6Q88QQgFbxZ6V2Ec1Scq4wS_PNw9AiIdnKwCdzrBVTaMDJDrj-XDJcgCeilDs0sNE0-INarNOBXDVNJ179v3HHbeScOED2ucMNiABm9wVJ2fmFIt21tCo2k1Vu50bheE0aay1R-vhvXWPES0DBxvJoo66k7616phZrmH-RDO6"/>
+<div>
+<p class="font-headline-sm text-headline-sm text-primary">Alex Chen</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Developer Edition</p>
+</div>
+</div>
+<nav class="flex flex-col gap-xs">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex items-center gap-md p-md text-primary font-bold bg-secondary-container/30 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="notifications" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="font-label-md text-label-md">Notifications</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-label-md text-label-md">Messages</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Admin</span>
+</a>
+</nav>
+<button class="w-full mt-lg py-3 bg-primary text-on-primary rounded-full font-label-md text-label-md shadow-sm hover:opacity-90 transition-opacity">
+                    Create Post
+                </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="lg:col-span-6 flex flex-col gap-md">
+<!-- Header Section -->
+<div class="flex flex-row justify-between items-end pb-sm">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Notifications</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Stay updated with your network activity</p>
+</div>
+<button class="font-label-md text-label-md text-primary hover:bg-primary-fixed-dim/20 px-4 py-2 rounded-full transition-colors flex items-center gap-sm" id="markReadBtn">
+<span class="material-symbols-outlined text-[18px]" data-icon="done_all">done_all</span>
+                    Mark all as read
+                </button>
+</div>
+<!-- Notification Tabs (UI Enhancement) -->
+<div class="flex gap-sm border-b border-outline-variant overflow-x-auto no-scrollbar">
+<button class="px-md py-3 text-primary border-b-2 border-primary font-label-md text-label-md whitespace-nowrap">All</button>
+<button class="px-md py-3 text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap">Mentions</button>
+<button class="px-md py-3 text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap">Likes</button>
+<button class="px-md py-3 text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap">System</button>
+</div>
+<!-- Notifications List -->
+<div class="flex flex-col gap-sm">
+<!-- Notification Item: Like -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl hover:shadow-md transition-shadow cursor-pointer relative group unread-indicator">
+<div class="flex gap-md">
+<div class="flex-shrink-0 relative">
+<img alt="Sarah Miller" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm" data-alt="A professional woman with a confident expression, captured in a clean, high-end office environment. She is wearing a modern blue blazer, and the lighting is soft and natural, emphasizing a sophisticated business professional aesthetic with a bright, minimalist background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzbZpDHoXm2nyzce8qmicnsViw62_1WbO3I71ilVNDFTAIPMMTrgVgrFLqNBdboxOg6NUreXoY-aZrtvFwkKWgLl4dH1xBBHCZmtQtCKxmhjWDF-sSD35Pdp4hPZtVcAklkmwbqW5xE8FnAPwO75YpnRooSSg8qqge-2CIlUsLFS_fCIxTsvGrtFHJ567rGj9YPOZaJBOgkhD4e0rerppI5Wc5vjypw6NkGbEGzhwno0GdXSGz7cWdXxsHjMJ6VgmvhdVrdzfLzBpD"/>
+<div class="absolute -bottom-1 -right-1 w-6 h-6 bg-error rounded-full flex items-center justify-center border-2 border-white">
+<span class="material-symbols-outlined text-[14px] text-white" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+<div class="flex-grow">
+<p class="font-body-md text-body-md text-on-surface">
+<span class="font-bold">Sarah Miller</span> liked your post: <span class="text-on-surface-variant italic">"Just launched the new UI kit for..."</span>
+</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1 block">2 hours ago</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-end">
+<div class="w-2 h-2 bg-primary rounded-full group-[.unread-indicator]:block hidden"></div>
+</div>
+</div>
+</div>
+<!-- Notification Item: Mention -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl hover:shadow-md transition-shadow cursor-pointer relative group">
+<div class="flex gap-md">
+<div class="flex-shrink-0 relative">
+<img alt="David Wright" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm" data-alt="A portrait of a male executive in a sleek, modern architectural setting. He has a focused and visionary look, wearing a sharp tailored suit. The scene is illuminated with cool, ambient daylight, reflecting a high-tech corporate culture with a clean and sharp visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA2LC0AxSiy-AKVWlLDy-GBQaIVmME08sayec9LUAvGMIzFT_7038XJLGsWfVreM1UMwQqpnUOVfPmD0_gpKsc-pnOEpcO0vUdCS6mmD4qjE-ono3HKccWUTLWN9m3HKanY18GC-7U-FVYi2ia1cPyGr7j2Mqd2rsSj2tHvSbXfX4Z-TpP7U80QkunF3r4ikOvb8UmwzfACAvVXHl_rqsbTHroxjqlfLfHkFZc-eV4kIcLAWQgr8OcE6jxudZEIcN2rPQYVqzp-Czu"/>
+<div class="absolute -bottom-1 -right-1 w-6 h-6 bg-primary-container rounded-full flex items-center justify-center border-2 border-white">
+<span class="material-symbols-outlined text-[14px] text-white" data-icon="alternate_email">alternate_email</span>
+</div>
+</div>
+<div class="flex-grow">
+<p class="font-body-md text-body-md text-on-surface">
+<span class="font-bold">David Wright</span> mentioned you in a comment: <span class="text-on-surface-variant">"@alexchen have you seen the new documentation?"</span>
+</p>
+<div class="mt-md p-md bg-surface-container-low rounded-lg border-l-4 border-primary">
+<p class="font-body-sm text-body-sm italic text-on-surface-variant">"Great insights! @alexchen should definitely check out the architectural diagram..."</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2 block">4 hours ago</span>
+</div>
+<div class="flex-shrink-0">
+<div class="w-2 h-2 bg-primary rounded-full hidden"></div>
+</div>
+</div>
+</div>
+<!-- Notification Item: Follow -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl hover:shadow-md transition-shadow cursor-pointer relative group unread-indicator">
+<div class="flex gap-md">
+<div class="flex-shrink-0 relative">
+<img alt="Elena Rodriguez" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm" data-alt="A close-up portrait of a young female designer with glasses, working in a vibrant creative studio. The background is filled with colorful design sketches and digital screens. The lighting is warm and artistic, conveying a mood of creativity, precision, and modern professional excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6zep3PQriRHKImGJFE5QOJTwvBawUYxBzPMKbRaFdIcQjLuvLhnrSoxZv8a_0KmooWEVBSMAUYZIktM8K6297Q1q9_RGrNsNVRyIalOap4LMzcnz9gYDYQvVPxHTjInLbaUGA0AHmSnHMDHx4fCuVkNP--gyqotH4FNDl6qOjxFfAeBrLtwme4IDVbTXM1Mqy8cn_hZH4-_uNkLZwgmNQVE4GKkXbzDHXGimfQcLZNHl0Bq_SerJHmm3lQmote2NZwXV-rIUKDqMN"/>
+<div class="absolute -bottom-1 -right-1 w-6 h-6 bg-secondary-container rounded-full flex items-center justify-center border-2 border-white">
+<span class="material-symbols-outlined text-[14px] text-on-secondary-container" data-icon="person_add" style="font-variation-settings: 'FILL' 1;">person_add</span>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-body-md text-body-md text-on-surface">
+<span class="font-bold">Elena Rodriguez</span> started following you.
+                                    </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">UX Designer at TechFlow</p>
+</div>
+<button class="px-4 py-1.5 border border-primary text-primary hover:bg-primary/5 rounded-full font-label-md text-label-md transition-colors">
+                                    Follow Back
+                                </button>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1 block">6 hours ago</span>
+</div>
+<div class="flex-shrink-0 pl-md">
+<div class="w-2 h-2 bg-primary rounded-full group-[.unread-indicator]:block hidden"></div>
+</div>
+</div>
+</div>
+<!-- Notification Item: Comment -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl hover:shadow-md transition-shadow cursor-pointer relative group">
+<div class="flex gap-md">
+<div class="flex-shrink-0 relative">
+<img alt="James Wilson" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm" data-alt="A portrait of a male tech lead in a high-contrast urban office setting. He is wearing a minimalist black t-shirt, standing against a backdrop of glowing server lights and glass partitions. The lighting is moody and focused, creating a sense of technical authority and reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxfrIv0MfljkWOnefbJa8bh1uAuSbf8kDoNtTdLB06GO9ABvBau_ov_zvUhX1zBUYa4HdlqTRUVIF_0n07ys-6NGCYyPPSSOWOe5r9p8k7nalarY1yG_BbayOYKnaBm_8N9StWa6bsmqgOe3_ZsZ_A_ZzK3039_faj9FsgL3n1ZssOrJS6nHw9OciTAgC7F4cVV7PnH46cqnnBTUrXzbD9LlbUf3WPol-PSDW1pzTauC6cTi9-wVK9H1_gJazcJMNfPVPQApSHK1Jw"/>
+<div class="absolute -bottom-1 -right-1 w-6 h-6 bg-tertiary-container rounded-full flex items-center justify-center border-2 border-white">
+<span class="material-symbols-outlined text-[14px] text-white" data-icon="chat_bubble" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+</div>
+</div>
+<div class="flex-grow">
+<p class="font-body-md text-body-md text-on-surface">
+<span class="font-bold">James Wilson</span> commented on your article: <span class="font-semibold">"Maximizing Tailwind CSS performance"</span>
+</p>
+<p class="mt-xs text-on-surface-variant line-clamp-1">"This approach to PurgeCSS is exactly what we needed for our enterprise project..."</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2 block">Yesterday</span>
+</div>
+</div>
+</div>
+<!-- Notification Item: Job Recommendation -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl hover:shadow-md transition-shadow cursor-pointer relative group">
+<div class="flex gap-md">
+<div class="flex-shrink-0 relative">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed-dim flex items-center justify-center border-2 border-white shadow-sm">
+<span class="material-symbols-outlined text-primary text-[28px]" data-icon="work">work</span>
+</div>
+<div class="absolute -bottom-1 -right-1 w-6 h-6 bg-surface-container-highest rounded-full flex items-center justify-center border-2 border-white">
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="info">info</span>
+</div>
+</div>
+<div class="flex-grow">
+<p class="font-body-md text-body-md text-on-surface font-bold">New job opportunity for you</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Senior Fullstack Developer at <span class="text-primary font-medium">CloudScale Inc.</span> matches your profile.</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2 block">2 days ago</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Load More Button -->
+<button class="w-full py-4 text-primary font-label-md text-label-md hover:bg-surface-container-high rounded-xl border border-dashed border-outline-variant transition-colors mt-md">
+                View earlier notifications
+            </button>
+</div>
+<!-- Right Sidebar (Desktop Only) -->
+<aside class="hidden lg:flex lg:col-span-3 flex-col gap-lg sticky top-24 h-fit">
+<!-- Trending/Widgets Section -->
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-md">Trending Topics</h2>
+<div class="flex flex-col gap-md">
+<div class="group cursor-pointer">
+<p class="text-on-surface-variant text-label-sm">Tech • Trending</p>
+<p class="text-on-surface font-bold font-body-md group-hover:text-primary transition-colors">#React19_Release</p>
+<p class="text-on-surface-variant text-label-sm">12.4K posts</p>
+</div>
+<div class="group cursor-pointer">
+<p class="text-on-surface-variant text-label-sm">Career • Trending</p>
+<p class="text-on-surface font-bold font-body-md group-hover:text-primary transition-colors">#RemoteWork2024</p>
+<p class="text-on-surface-variant text-label-sm">8.1K posts</p>
+</div>
+<div class="group cursor-pointer">
+<p class="text-on-surface-variant text-label-sm">Design • Trending</p>
+<p class="text-on-surface font-bold font-body-md group-hover:text-primary transition-colors">#Figma_AI_Updates</p>
+<p class="text-on-surface-variant text-label-sm">5.2K posts</p>
+</div>
+</div>
+</div>
+<!-- Footer Links -->
+<div class="px-md">
+<div class="flex flex-wrap gap-x-md gap-y-1">
+<a class="text-on-surface-variant text-label-sm hover:underline" href="#">About</a>
+<a class="text-on-surface-variant text-label-sm hover:underline" href="#">Accessibility</a>
+<a class="text-on-surface-variant text-label-sm hover:underline" href="#">Help Center</a>
+<a class="text-on-surface-variant text-label-sm hover:underline" href="#">Privacy &amp; Terms</a>
+</div>
+<p class="text-on-surface-variant text-label-sm mt-md">ProNexus © 2024</p>
+</div>
+</aside>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 lg:hidden bg-surface border-t border-outline-variant shadow-lg h-16 flex justify-around items-center px-4">
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm-mobile">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-label-sm text-label-sm-mobile">Messages</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="notifications" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="font-label-sm text-label-sm-mobile">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm-mobile">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for marking all as read
+        const markReadBtn = document.getElementById('markReadBtn');
+        const unreadIndicators = document.querySelectorAll('.unread-indicator');
+        
+        markReadBtn.addEventListener('click', () => {
+            unreadIndicators.forEach(item => {
+                // Find the dot indicator inside
+                const dot = item.querySelector('.w-2.h-2.bg-primary');
+                if (dot) {
+                    dot.classList.add('hidden');
+                }
+                item.classList.remove('unread-indicator');
+            });
+            
+            // Visual feedback on button
+            markReadBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check_circle</span> All Read';
+            markReadBtn.classList.remove('text-primary');
+            markReadBtn.classList.add('text-on-surface-variant');
+            
+            setTimeout(() => {
+                markReadBtn.style.opacity = '0.6';
+                markReadBtn.style.pointerEvents = 'none';
+            }, 300);
+        });
+
+        // Hover effect for items
+        const notificationItems = document.querySelectorAll('.cursor-pointer');
+        notificationItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.classList.add('translate-x-1');
+                item.style.transition = 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+            item.addEventListener('mouseleave', () => {
+                item.classList.remove('translate-x-1');
+            });
+        });
+    </script>
+</body></html>

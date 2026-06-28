@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Sign Up - Orbit{% endblock %}
+
+{% block auth_content %}
+<main class="min-h-screen flex flex-col md:flex-row w-full">
+<!-- Left Section: Branding & Intro (Visible on Desktop) -->
+<section class="hidden md:flex md:w-1/2 relative bg-primary overflow-hidden flex-col justify-between p-xl">
+<!-- Decorative Background Elements -->
+<div class="absolute inset-0 z-0">
+<div class="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] bg-primary-container rounded-full mix-blend-screen opacity-20 blur-3xl"></div>
+<div class="absolute bottom-[-20%] left-[-10%] w-[500px] h-[500px] bg-secondary-container rounded-full mix-blend-screen opacity-10 blur-3xl"></div>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 bg-on-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-on-primary">Orbit</span>
+</div>
+</div>
+<div class="relative z-10 max-w-lg mb-xl">
+<h1 class="font-display-lg text-display-lg text-on-primary mb-md">Start your professional developer journey.</h1>
+<p class="font-body-lg text-body-lg text-on-primary/80 mb-lg">
+                    Connect with other engineers, share technical insights, and showcase your portfolio to build your developer network.
+                </p>
+</div>
+<div class="relative z-10 flex gap-md">
+<span class="font-label-sm text-label-sm text-on-primary/60">© 2026 Orbit Inc.</span>
+</div>
+</section>
+<!-- Right Section: Signup Form -->
+<section class="flex-1 flex items-center justify-center p-gutter relative bg-surface py-12">
+<!-- Mobile Header (Visible on Mobile) -->
+<div class="absolute top-md left-md flex items-center gap-xs md:hidden">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-sm" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">Orbit</span>
+</div>
+<div class="w-full max-w-[440px] animate-fade-in-up">
+<div class="text-center md:text-left mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Create an account</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Get started by filling out the details below.</p>
+</div>
+<!-- Form Fields -->
+<form class="space-y-md" method="post" action="{% url 'accounts:signup' %}">
+    {% csrf_token %}
+    {% if form.errors %}
+    <div class="p-sm bg-red-50 text-red-700 border border-red-200 rounded-lg text-body-sm font-body-sm">
+        Please resolve the validation errors below.
+    </div>
+    {% endif %}
+
+    {% for field in form %}
+    <div class="space-y-xs">
+        <label class="font-label-md text-label-md text-on-surface" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}
+        <p class="text-[11px] text-on-surface-variant/70 leading-normal">{{ field.help_text }}</p>
+        {% endif %}
+        {% if field.errors %}
+        {% for error in field.errors %}
+        <p class="text-red-600 text-xs mt-1">{{ error }}</p>
+        {% endfor %}
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <button class="w-full bg-primary text-on-primary py-sm rounded-lg font-label-md text-label-md shadow-sm hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-[0.98] mt-md" type="submit">
+        Create Account
+    </button>
+</form>
+<p class="mt-lg text-center font-body-sm text-body-sm text-on-surface-variant">
+                    Already have an account? 
+                    <a class="font-label-md text-label-md text-primary font-bold hover:underline" href="{% url 'accounts:login' %}">Sign in</a>
+</p>
+</div>
+</section>
+</main>
+<style>
+    @keyframes fade-in-up {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .animate-fade-in-up {
+        animation: fade-in-up 0.6s ease-out forwards;
+    }
+</style>
+{% endblock %}

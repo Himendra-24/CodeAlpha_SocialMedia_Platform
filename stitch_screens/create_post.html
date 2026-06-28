@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create Post | ProNexus</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#001849",
+                      "surface-container-low": "#f2f3ff",
+                      "error-container": "#ffdad6",
+                      "on-primary-container": "#f8f7ff",
+                      "outline": "#727687",
+                      "surface-container-highest": "#dae2fd",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "surface": "#faf8ff",
+                      "on-primary-fixed-variant": "#003fa4",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-primary": "#b3c5ff",
+                      "tertiary-container": "#6f7274",
+                      "error": "#ba1a1a",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "on-error-container": "#93000a",
+                      "inverse-surface": "#283044",
+                      "surface-dim": "#d2d9f4",
+                      "secondary": "#505f76",
+                      "on-primary": "#ffffff",
+                      "on-background": "#131b2e",
+                      "on-secondary-container": "#54647a",
+                      "secondary-fixed": "#d3e4fe",
+                      "primary-fixed-dim": "#b3c5ff",
+                      "on-tertiary-container": "#f6f8fa",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "on-surface": "#131b2e",
+                      "on-secondary-fixed": "#0b1c30",
+                      "surface-container": "#eaedff",
+                      "on-tertiary-fixed": "#191c1e",
+                      "on-secondary": "#ffffff",
+                      "tertiary": "#565a5b",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "primary-fixed": "#dae1ff",
+                      "primary-container": "#0066ff",
+                      "tertiary-fixed": "#e0e3e5",
+                      "inverse-on-surface": "#eef0ff",
+                      "surface-tint": "#0054d6",
+                      "outline-variant": "#c2c6d8",
+                      "background": "#faf8ff",
+                      "secondary-container": "#d0e1fb",
+                      "on-error": "#ffffff",
+                      "surface-container-high": "#e2e7ff",
+                      "on-surface-variant": "#424656",
+                      "surface-variant": "#dae2fd",
+                      "primary": "#0050cb",
+                      "surface-bright": "#faf8ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "xs": "4px",
+                      "md": "16px",
+                      "margin-mobile": "16px",
+                      "unit": "4px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "container-max": "1200px",
+                      "xl": "40px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Geist"],
+                      "headline-lg": ["Geist"],
+                      "headline-sm": ["Geist"],
+                      "body-md": ["Inter"],
+                      "label-sm": ["Geist"],
+                      "display-lg": ["Geist"],
+                      "body-sm": ["Inter"],
+                      "headline-md": ["Geist"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Geist"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .editor-container:focus-within {
+            border-color: #0066ff;
+            box-shadow: 0 0 0 1px #0066ff;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed">
+<!-- TopAppBar (Suppressed for Task-Focus as per Shell Visibility Rules, but using Logic for Identity) -->
+<header class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-md border-b border-outline-variant shadow-sm h-16 flex justify-between items-center px-gutter max-w-container-max mx-auto left-0 right-0">
+<div class="flex items-center gap-md">
+<button class="p-sm rounded-full hover:bg-surface-container-low transition-colors cursor-pointer active:opacity-80" onclick="window.history.back()">
+<span class="material-symbols-outlined text-primary">close</span>
+</button>
+<span class="font-headline-md text-headline-md font-bold text-primary">Create Post</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="px-md h-10 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-all cursor-pointer">
+                Save Draft
+            </button>
+<button class="bg-primary-container text-on-primary-container px-lg h-10 rounded-lg font-label-md text-label-md hover:bg-primary transition-all cursor-pointer active:scale-95" id="post-btn">
+                Post
+            </button>
+</div>
+</header>
+<main class="pt-24 pb-20 px-margin-mobile md:px-gutter max-w-4xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Editor Section -->
+<div class="lg:col-span-7 space-y-lg">
+<!-- User Context -->
+<div class="flex items-center gap-md">
+<img alt="User" class="w-12 h-12 rounded-full border border-outline-variant" data-alt="A professional headshot of a smiling young male software developer with glasses, in a brightly lit modern office setting. The style is high-fidelity corporate photography with soft bokeh in the background, utilizing a clean light-mode aesthetic consistent with the ProNexus professional social network platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5plkX4KArUANKeY0tkQPF0Q-zSiv4xhsFWpHfRkmYTOGMV6dcl5DsXMcSFpDCyNlo-GdolCJP9wF1HN3G1CF9fyaECttX9SI3finVC2sYOkHctPSjRKXllB9bhz4Dn1BZEfF0QbMKifZ4CMLRpgpdnDJo9rX8lDaTNQM2g7ayNbdgFWjI6sSwCKP-Ch5Mf2aqmHkZPXB1t18YKdtsbmWnrCV5Un_IjWdJ8B08Eg9SC6AvAgH_A1Exmb--mtUsG7UG2Zg7OupseMrj"/>
+<div>
+<h3 class="font-label-md text-label-md font-bold text-on-surface">Alex Rivers</h3>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">public</span>
+<span class="font-label-sm text-label-sm">Public</span>
+</div>
+</div>
+</div>
+<!-- Rich Text Area -->
+<div class="editor-container bg-surface-container-lowest border border-outline-variant rounded-xl transition-all duration-200">
+<div class="flex items-center gap-sm p-sm border-b border-outline-variant bg-surface-container-low rounded-t-xl overflow-x-auto hide-scrollbar">
+<button class="p-sm rounded-lg hover:bg-surface-container-high text-on-surface-variant transition-colors" title="Bold"><span class="material-symbols-outlined">format_bold</span></button>
+<button class="p-sm rounded-lg hover:bg-surface-container-high text-on-surface-variant transition-colors" title="Italic"><span class="material-symbols-outlined">format_italic</span></button>
+<button class="p-sm rounded-lg hover:bg-surface-container-high text-on-surface-variant transition-colors" title="List"><span class="material-symbols-outlined">format_list_bulleted</span></button>
+<button class="p-sm rounded-lg hover:bg-surface-container-high text-on-surface-variant transition-colors" title="Link"><span class="material-symbols-outlined">link</span></button>
+<div class="h-6 w-px bg-outline-variant mx-xs"></div>
+<button class="p-sm rounded-lg hover:bg-surface-container-high text-on-surface-variant transition-colors" title="Code"><span class="material-symbols-outlined">code</span></button>
+<button class="p-sm rounded-lg hover:bg-surface-container-high text-on-surface-variant transition-colors" title="Quote"><span class="material-symbols-outlined">format_quote</span></button>
+</div>
+<textarea class="w-full min-h-[240px] p-md bg-transparent border-none focus:ring-0 resize-none font-body-md text-body-md placeholder:text-outline" id="post-input" oninput="updateCount()" placeholder="What's happening in your professional world?"></textarea>
+<div class="flex justify-between items-center p-md text-on-surface-variant">
+<div class="flex gap-md">
+<span class="flex items-center gap-xs font-label-sm text-label-sm cursor-pointer hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">alternate_email</span> Mention
+                            </span>
+<span class="flex items-center gap-xs font-label-sm text-label-sm cursor-pointer hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">tag</span> Hashtag
+                            </span>
+</div>
+<span class="font-label-sm text-label-sm" id="char-counter">0 / 2200</span>
+</div>
+</div>
+<!-- Media Upload Zone -->
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-xl flex flex-col items-center justify-center gap-md hover:bg-surface-container-low transition-all cursor-pointer group">
+<div class="w-16 h-16 rounded-full bg-primary-container/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]">upload_file</span>
+</div>
+<div class="text-center">
+<p class="font-label-md text-label-md text-on-surface font-bold">Drag and drop images or video</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">PNG, JPG, or MP4 up to 50MB</p>
+</div>
+<button class="mt-sm px-lg h-10 border border-primary text-primary rounded-lg font-label-md text-label-md hover:bg-primary/5 transition-all">
+                        Browse Files
+                    </button>
+</div>
+</div>
+<!-- Preview Sidebar -->
+<aside class="lg:col-span-5 space-y-md">
+<div class="sticky top-24">
+<h4 class="font-label-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider mb-md">Post Preview</h4>
+<!-- Feed Card Preview -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="p-md border-b border-outline-variant flex items-center justify-between bg-surface-container-lowest">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVjQ-Fe-dXRvh4v-aiEB13ys3KciRXsVCkQZCt1ObI3cwQDPQPHKOC1iRq3deNde-rdQjtNfg8K1QY6Z3tgwgxqVK2Wc0BkvnwDED_GLCJxqB_OupMw6evm0rXy9PAATOmJdqZdzaMlHF6qSa2eGwjmvk3Xz2SH40dGOaDDvnb65DtRx0Sk1y-T0gXLpcqoyezPu6X-VIY0k9_os9oI90Vr68AzNLIVXUuRPru8duiW5a1sdrnk4fIG8CRLFDyMg3y79Rrm2dyC_AY"/>
+</div>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface leading-tight">Alex Rivers</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Now • Public</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">more_horiz</span>
+</div>
+<div class="p-lg">
+<p class="font-body-md text-body-md text-on-surface min-h-[60px] whitespace-pre-wrap" id="preview-text">Your post content will appear here...</p>
+<div class="mt-md rounded-lg overflow-hidden border border-outline-variant bg-surface-container-low aspect-video flex items-center justify-center">
+<div class="flex flex-col items-center gap-xs text-outline opacity-40">
+<span class="material-symbols-outlined text-[48px]">image</span>
+<span class="font-label-sm text-label-sm">Media Preview Area</span>
+</div>
+</div>
+</div>
+<div class="px-lg pb-md flex items-center justify-between border-t border-outline-variant/50 pt-md">
+<div class="flex gap-lg">
+<span class="flex items-center gap-xs text-on-surface-variant font-label-sm"><span class="material-symbols-outlined text-[20px]">thumb_up</span> Like</span>
+<span class="flex items-center gap-xs text-on-surface-variant font-label-sm"><span class="material-symbols-outlined text-[20px]">chat_bubble</span> Comment</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">share</span>
+</div>
+</div>
+<!-- Helpful Tips -->
+<div class="mt-lg p-md bg-secondary-container/20 rounded-xl border border-secondary-container/50">
+<div class="flex items-center gap-sm text-secondary mb-sm">
+<span class="material-symbols-outlined">lightbulb</span>
+<h5 class="font-label-md text-label-md font-bold">Writing Tips</h5>
+</div>
+<ul class="space-y-sm">
+<li class="flex items-start gap-xs text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-[18px] text-primary mt-0.5">check_circle</span>
+                                Use hashtags like #ProductDesign to reach more people.
+                            </li>
+<li class="flex items-start gap-xs text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-[18px] text-primary mt-0.5">check_circle</span>
+                                Posts with images get 3x more engagement.
+                            </li>
+</ul>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Success Toast (Hidden by default) -->
+<div class="fixed top-8 right-8 bg-primary-container text-on-primary-container p-md rounded-xl shadow-lg flex items-center gap-md transform translate-x-[150%] transition-transform duration-500 z-[100]" id="toast">
+<span class="material-symbols-outlined text-on-primary-container">check_circle</span>
+<span class="font-label-md text-label-md">Post published successfully!</span>
+</div>
+<script>
+        const input = document.getElementById('post-input');
+        const counter = document.getElementById('char-counter');
+        const preview = document.getElementById('preview-text');
+        const postBtn = document.getElementById('post-btn');
+        const toast = document.getElementById('toast');
+
+        function updateCount() {
+            const length = input.value.length;
+            counter.innerText = `${length} / 2200`;
+            
+            if (length > 0) {
+                preview.innerText = input.value;
+                preview.classList.remove('text-outline');
+                preview.classList.add('text-on-surface');
+            } else {
+                preview.innerText = 'Your post content will appear here...';
+                preview.classList.add('text-outline');
+                preview.classList.remove('text-on-surface');
+            }
+
+            if (length > 2200) {
+                counter.classList.add('text-error');
+                postBtn.disabled = true;
+                postBtn.style.opacity = '0.5';
+            } else {
+                counter.classList.remove('text-error');
+                postBtn.disabled = false;
+                postBtn.style.opacity = '1';
+            }
+        }
+
+        postBtn.addEventListener('click', () => {
+            if (input.value.trim() === '') return;
+            
+            toast.style.transform = 'translateX(0)';
+            setTimeout(() => {
+                toast.style.transform = 'translateX(150%)';
+                // Simulate navigation back
+                setTimeout(() => {
+                    // window.history.back(); 
+                }, 500);
+            }, 3000);
+        });
+
+        // Initialize state
+        updateCount();
+    </script>
+</body></html>

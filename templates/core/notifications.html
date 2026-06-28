@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Notifications - Orbit{% endblock %}
+
+{% block content %}
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg ambient-card-shadow">
+    <div class="mb-lg">
+        <h1 class="font-headline-lg text-headline-lg text-on-surface font-bold">Notifications</h1>
+        <p class="font-body-md text-body-md text-on-surface-variant">Stay up to date with your network's interactions.</p>
+    </div>
+
+    <div class="flex flex-col gap-md">
+        {% for notification in notifications %}
+        <div class="flex items-center justify-between p-md border border-outline-variant rounded-xl transition-all {% if not notification.is_read %}bg-surface-container-low/60 border-primary/30{% else %}bg-surface-container-lowest{% endif %} shadow-sm">
+            <div class="flex items-center gap-md">
+                <a href="{% url 'profiles:profile' username=notification.sender.username %}" class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant flex-shrink-0 block">
+                    {% if notification.sender.profile.profile_picture %}
+                    <img alt="{{ notification.sender.username }}" class="w-full h-full object-cover" src="{{ notification.sender.profile.profile_picture.url }}"/>
+                    {% else %}
+                    <div class="w-full h-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">{{ notification.sender.username|slice:":1"|upper }}</div>
+                    {% endif %}
+                </a>
+                <div class="flex flex-col">
+                    <p class="font-body-sm text-body-sm text-on-surface leading-normal">
+                        <a href="{% url 'profiles:profile' username=notification.sender.username %}" class="font-bold hover:underline text-on-surface no-underline">{{ notification.sender.username }}</a>
+                        
+                        {% if notification.notification_type == 'like' %}
+                        liked your <a href="{% url 'posts:detail' pk=notification.post.id %}" class="text-primary hover:underline">post</a>.
+                        {% elif notification.notification_type == 'comment' %}
+                        commented on your <a href="{% url 'posts:detail' pk=notification.post.id %}" class="text-primary hover:underline">post</a>.
+                        {% elif notification.notification_type == 'reply' %}
+                        replied to your comment on a <a href="{% url 'posts:detail' pk=notification.post.id %}" class="text-primary hover:underline">post</a>.
+                        {% elif notification.notification_type == 'follow' %}
+                        started following you.
+                        {% endif %}
+                    </p>
+                    <span class="text-[10px] text-outline mt-1">{{ notification.created_at|timesince }} ago</span>
+                </div>
+            </div>
+            
+            {% if not notification.is_read %}
+            <form action="{% url 'core:mark_read' pk=notification.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="px-md py-xs bg-primary/10 text-primary rounded-lg font-label-sm text-label-sm hover:brightness-95">
+                    Mark Read
+                </button>
+            </form>
+            {% endif %}
+        </div>
+        {% empty %}
+        <div class="text-center py-lg bg-surface-container-lowest rounded-xl border border-outline-variant p-xl">
+            <span class="material-symbols-outlined text-5xl text-outline-variant mb-md">notifications_off</span>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">All caught up!</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">No notifications to display.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

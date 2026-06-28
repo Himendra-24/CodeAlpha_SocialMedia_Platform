@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Sign In - Orbit{% endblock %}
+
+{% block auth_content %}
+<main class="min-h-screen flex flex-col md:flex-row w-full">
+<!-- Left Section: Branding & Intro (Visible on Desktop) -->
+<section class="hidden md:flex md:w-1/2 relative bg-primary overflow-hidden flex-col justify-between p-xl">
+<!-- Decorative Background Elements -->
+<div class="absolute inset-0 z-0">
+<div class="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] bg-primary-container rounded-full mix-blend-screen opacity-20 blur-3xl"></div>
+<div class="absolute bottom-[-20%] left-[-10%] w-[500px] h-[500px] bg-secondary-container rounded-full mix-blend-screen opacity-10 blur-3xl"></div>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 bg-on-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-on-primary">Orbit</span>
+</div>
+</div>
+<div class="relative z-10 max-w-lg mb-xl">
+<h1 class="font-display-lg text-display-lg text-on-primary mb-md">Connect with the future of engineering.</h1>
+<p class="font-body-lg text-body-lg text-on-primary/80 mb-lg">
+                    Join over 2 million developers and engineers sharing insights, collaborating, and building the next generation of software.
+                </p>
+</div>
+<div class="relative z-10 flex gap-md">
+<span class="font-label-sm text-label-sm text-on-primary/60">© 2026 Orbit Inc.</span>
+</div>
+</section>
+<!-- Right Section: Authentication Form -->
+<section class="flex-1 flex items-center justify-center p-gutter relative bg-surface">
+<!-- Mobile Header (Visible on Mobile) -->
+<div class="absolute top-md left-md flex items-center gap-xs md:hidden">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-sm" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">Orbit</span>
+</div>
+<div class="w-full max-w-[440px] animate-fade-in-up">
+<div class="text-center md:text-left mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Welcome back</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Please enter your details to sign in to your account.</p>
+</div>
+<!-- Form Fields -->
+<form class="space-y-lg" method="post" action="{% url 'accounts:login' %}">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+    <div class="p-sm bg-red-50 text-red-700 border border-red-200 rounded-lg text-body-sm font-body-sm">
+        {% for error in form.non_field_errors %}
+        <p>{{ error }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="space-y-xs">
+        <label class="font-label-md text-label-md text-on-surface" for="{{ form.username.id_for_label }}">Username</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+        <p class="text-red-600 text-xs mt-1">{{ form.username.errors.as_text }}</p>
+        {% endif %}
+    </div>
+    <div class="space-y-xs">
+        <div class="flex justify-between items-center">
+            <label class="font-label-md text-label-md text-on-surface" for="{{ form.password.id_for_label }}">Password</label>
+        </div>
+        <div class="relative">
+            {{ form.password }}
+            <button class="absolute right-md top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors" onclick="togglePassword()" type="button">
+                <span class="material-symbols-outlined text-md" id="visibility-icon">visibility</span>
+            </button>
+        </div>
+        {% if form.password.errors %}
+        <p class="text-red-600 text-xs mt-1">{{ form.password.errors.as_text }}</p>
+        {% endif %}
+    </div>
+    <button class="w-full bg-primary text-on-primary py-sm rounded-lg font-label-md text-label-md shadow-sm hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-[0.98] mt-md" type="submit">
+        Sign In
+    </button>
+</form>
+<p class="mt-xl text-center font-body-sm text-body-sm text-on-surface-variant">
+                    Don't have an account? 
+                    <a class="font-label-md text-label-md text-primary font-bold hover:underline" href="{% url 'accounts:signup' %}">Create an account</a>
+</p>
+</div>
+</section>
+</main>
+<script>
+    function togglePassword() {
+        const passwordInput = document.getElementById('password');
+        const icon = document.getElementById('visibility-icon');
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            icon.textContent = 'visibility_off';
+        } else {
+            passwordInput.type = 'password';
+            icon.textContent = 'visibility';
+        }
+    }
+</script>
+<style>
+    @keyframes fade-in-up {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .animate-fade-in-up {
+        animation: fade-in-up 0.6s ease-out forwards;
+    }
+</style>
+{% endblock %}

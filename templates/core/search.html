@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Search Results - Orbit{% endblock %}
+
+{% block content %}
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg ambient-card-shadow mb-lg">
+    <div class="mb-md">
+        <h1 class="font-headline-lg text-headline-lg text-on-surface font-bold">Search Orbit</h1>
+        <p class="font-body-md text-body-md text-on-surface-variant">Find other engineers, posts, or topics.</p>
+    </div>
+    
+    <form action="{% url 'core:search' %}" method="get" class="flex gap-sm">
+        <input type="text" name="q" value="{{ query }}" required class="flex-1 px-md py-sm border border-outline-variant rounded-lg bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none font-body-sm text-body-sm" placeholder="Search by name, username, bio, skills, or post content..."/>
+        <button type="submit" class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md text-label-md hover:brightness-110 active:scale-95 transition-transform flex items-center gap-xs">
+            <span class="material-symbols-outlined text-sm">search</span> Search
+        </button>
+    </form>
+</section>
+
+{% if query %}
+    <!-- Profiles Results -->
+    <section class="mb-lg">
+        <h2 class="font-headline-sm text-headline-sm text-on-surface mb-md">Profiles ({{ users|length }})</h2>
+        <div class="grid grid-cols-1 gap-md">
+            {% for found_user in users %}
+            <div class="flex items-center justify-between p-sm border border-outline-variant rounded-xl bg-surface-container-lowest shadow-sm">
+                <a href="{% url 'profiles:profile' username=found_user.username %}" class="flex items-center gap-md no-underline">
+                    <div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-outline-variant flex-shrink-0">
+                        {% if found_user.profile.profile_picture %}
+                        <img alt="{{ found_user.username }}" class="w-full h-full object-cover" src="{{ found_user.profile.profile_picture.url }}"/>
+                        {% else %}
+                        <div class="w-full h-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">{{ found_user.username|slice:":1"|upper }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-label-md text-label-md font-bold text-on-surface hover:underline">{{ found_user.username }}</span>
+                        <span class="font-body-sm text-body-sm text-on-surface-variant max-w-[200px] truncate">{{ found_user.profile.bio|default:"Developer" }}</span>
+                    </div>
+                </a>
+                
+                {% if found_user != user %}
+                <form action="{% url 'followers:toggle_follow' user_id=found_user.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="px-md py-xs rounded-lg font-label-sm text-label-sm transition-all {% if found_user.id in following_ids %}bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container-high{% else %}bg-primary text-on-primary hover:brightness-110{% endif %}">
+                        {% if found_user.id in following_ids %}Unfollow{% else %}Follow{% endif %}
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+            {% empty %}
+            <p class="font-body-sm text-body-sm text-on-surface-variant italic">No matching profiles found.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Posts Results -->
+    <section>
+        <h2 class="font-headline-sm text-headline-sm text-on-surface mb-md">Posts ({{ posts|length }})</h2>
+        <div class="flex flex-col gap-lg">
+            {% for post in posts %}
+            <article class="bg-surface-container-lowest rounded-xl border border-outline-variant ambient-card-shadow group hover:shadow-md transition-shadow">
+                <div class="p-lg">
+                    <div class="flex justify-between items-start mb-md">
+                        <div class="flex gap-md">
+                            <a href="{% url 'profiles:profile' username=post.author.username %}" class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant flex-shrink-0 block">
+                                {% if post.author.profile.profile_picture %}
+                                <img alt="{{ post.author.username }}" class="w-full h-full object-cover" src="{{ post.author.profile.profile_picture.url }}"/>
+                                {% else %}
+                                <div class="w-full h-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">{{ post.author.username|slice:":1"|upper }}</div>
+                                {% endif %}
+                            </a>
+                            <div>
+                                <h3 class="font-label-md text-label-md text-on-surface font-bold">{{ post.author.username }}</h3>
+                                <p class="font-label-sm text-label-sm text-outline mt-xs">
+                                    <span>{{ post.created_at|timesince }} ago</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="font-body-md text-body-md text-on-surface mb-lg whitespace-pre-wrap">{{ post.content }}</p>
+                    {% if post.image %}
+                    <div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container mb-md">
+                        <img alt="Post attachment" class="w-full object-cover max-h-[300px]" src="{{ post.image.url }}"/>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="px-lg pb-md border-t border-outline-variant pt-md flex items-center justify-between">
+                    <div class="flex gap-sm">
+                        <form action="{% url 'likes:toggle_like' post_id=post.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="flex items-center gap-xs px-md py-sm hover:bg-surface-container-low rounded-lg transition-all {% if post.id in liked_post_ids %}text-primary font-bold{% else %}text-on-surface-variant{% endif %}">
+                                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' {% if post.id in liked_post_ids %}1{% else %}0{% endif %};">thumb_up</span>
+                                <span class="font-label-md text-label-md">{{ post.likes_count }}</span>
+                            </button>
+                        </form>
+
+                        <a href="{% url 'posts:detail' pk=post.id %}" class="flex items-center gap-xs px-md py-sm hover:bg-surface-container-low rounded-lg transition-all text-on-surface-variant no-underline">
+                            <span class="material-symbols-outlined text-[20px]">comment</span>
+                            <span class="font-label-md text-label-md">{{ post.comments_count }}</span>
+                        </a>
+                    </div>
+                    <form action="{% url 'posts:save_toggle' pk=post.id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="p-sm hover:bg-surface-container-low rounded-lg {% if post.id in saved_post_ids %}text-primary{% else %}text-on-surface-variant{% endif %} flex items-center">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' {% if post.id in saved_post_ids %}1{% else %}0{% endif %};">bookmark</span>
+                        </button>
+                    </form>
+                </div>
+            </article>
+            {% empty %}
+            <p class="font-body-sm text-body-sm text-on-surface-variant italic">No matching posts found.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}
+{% endblock %}

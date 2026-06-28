@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% block title %}{{ profile_user.username }}'s Profile - Orbit{% endblock %}
+
+{% block content %}
+<!-- Profile Header Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm mb-lg">
+    <div class="relative h-48 w-full bg-surface-variant">
+        {% if profile_user.profile.cover_image %}
+        <img alt="Cover Image" class="w-full h-full object-cover" src="{{ profile_user.profile.cover_image.url }}"/>
+        {% endif %}
+        {% if profile_user == user %}
+        <div class="absolute bottom-4 right-4">
+            <a href="{% url 'profiles:edit' username=user.username %}" class="bg-surface/80 backdrop-blur-sm p-sm rounded-full text-on-surface hover:bg-surface transition-colors border border-outline-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-body-sm">edit</span>
+            </a>
+        </div>
+        {% endif %}
+    </div>
+    <div class="px-gutter pb-gutter relative">
+        <!-- Avatar -->
+        <div class="absolute -top-16 left-gutter w-32 h-32 rounded-xl overflow-hidden border-4 border-surface-container-lowest shadow-md bg-surface-container">
+            {% if profile_user.profile.profile_picture %}
+            <img alt="{{ profile_user.username }}'s Avatar" class="w-full h-full object-cover" src="{{ profile_user.profile.profile_picture.url }}"/>
+            {% else %}
+            <div class="w-full h-full bg-primary text-on-primary flex items-center justify-center font-bold text-3xl">{{ profile_user.username|slice:":1"|upper }}</div>
+            {% endif %}
+        </div>
+        
+        <!-- Profile Info & Actions -->
+        <div class="pt-20 flex flex-col md:flex-row md:justify-between md:items-start gap-md">
+            <div>
+                <h1 class="font-headline-lg text-headline-lg text-on-surface font-bold">{{ profile_user.username }}</h1>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    {% if profile_user.first_name or profile_user.last_name %}
+                    {{ profile_user.first_name }} {{ profile_user.last_name }}
+                    {% else %}
+                    Developer
+                    {% endif %}
+                </p>
+                {% if profile_user.profile.location %}
+                <p class="font-body-sm text-body-sm text-outline mt-xs flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-sm">location_on</span>
+                    {{ profile_user.profile.location }}
+                </p>
+                {% endif %}
+                {% if profile_user.profile.website %}
+                <p class="font-body-sm text-body-sm text-primary mt-xs flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-sm">link</span>
+                    <a href="{{ profile_user.profile.website }}" target="_blank" class="hover:underline text-primary">{{ profile_user.profile.website }}</a>
+                </p>
+                {% endif %}
+            </div>
+            
+            <div class="flex gap-sm">
+                {% if profile_user == user %}
+                <a href="{% url 'profiles:edit' username=user.username %}" class="px-lg py-md bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container hover:text-on-primary-container transition-all shadow-sm text-center block no-underline">
+                    Edit Profile
+                </a>
+                {% else %}
+                <form action="{% url 'followers:toggle_follow' user_id=profile_user.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="px-lg py-md rounded-lg font-label-md text-label-md transition-all shadow-sm {% if is_following %}bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container-high{% else %}bg-primary text-on-primary hover:brightness-110{% endif %}">
+                        {% if is_following %}Unfollow{% else %}Follow{% endif %}
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="mt-lg">
+            <p class="font-body-md text-body-md text-on-surface max-w-2xl leading-relaxed whitespace-pre-wrap">
+                {{ profile_user.profile.bio|default:"No bio written yet." }}
+            </p>
+        </div>
+        
+        <!-- Stats -->
+        <div class="flex gap-xl mt-lg pt-lg border-t border-outline-variant/30">
+            <a href="{% url 'followers:followers_list' username=profile_user.username %}" class="flex flex-col no-underline text-on-surface">
+                <span class="font-headline-sm text-headline-sm font-bold">{{ followers_count }}</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant hover:underline">Followers</span>
+            </a>
+            <a href="{% url 'followers:following_list' username=profile_user.username %}" class="flex flex-col no-underline text-on-surface">
+                <span class="font-headline-sm text-headline-sm font-bold">{{ following_count }}</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant hover:underline">Following</span>
+            </a>
+            <div class="flex flex-col">
+                <span class="font-headline-sm text-headline-sm font-bold">{{ posts_count }}</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Posts</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Professional Skills Card (Visible on desktop right sidebar if template includes it, but since we include it in main feed content, let's display it here) -->
+{% if profile_user.profile.get_skills_list %}
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg ambient-card-shadow mb-lg">
+    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-md">Professional Skills</h3>
+    <div class="flex flex-wrap gap-sm">
+        {% for skill in profile_user.profile.get_skills_list %}
+        <span class="px-md py-xs bg-surface-container-low border border-outline-variant rounded-full font-label-sm text-label-sm text-on-surface-variant">{{ skill }}</span>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Posts Tab Header -->
+<div class="border-b border-outline-variant mb-md">
+    <button class="px-lg py-md font-label-md text-label-md text-primary border-b-2 border-primary font-bold">Posts</button>
+</div>
+
+<!-- Posts Feed -->
+<div class="flex flex-col gap-lg">
+    {% for post in posts %}
+    <article class="bg-surface-container-lowest rounded-xl border border-outline-variant ambient-card-shadow group hover:shadow-md transition-shadow">
+        <div class="p-lg">
+            <div class="flex justify-between items-start mb-md">
+                <div class="flex gap-md">
+                    <div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant flex-shrink-0">
+                        {% if post.author.profile.profile_picture %}
+                        <img alt="{{ post.author.username }}" class="w-full h-full object-cover" src="{{ post.author.profile.profile_picture.url }}"/>
+                        {% else %}
+                        <div class="w-full h-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">{{ post.author.username|slice:":1"|upper }}</div>
+                        {% endif %}
+                    </div>
+                    <div>
+                        <h3 class="font-label-md text-label-md text-on-surface font-bold">{{ post.author.username }}</h3>
+                        <p class="font-label-sm text-label-sm text-outline mt-xs flex items-center gap-xs">
+                            <span>{{ post.created_at|timesince }} ago</span> • <span class="material-symbols-outlined text-[14px]">public</span>
+                        </p>
+                    </div>
+                </div>
+                {% if post.author == user %}
+                <div class="flex gap-sm">
+                    <a href="{% url 'posts:edit' pk=post.id %}" class="text-on-surface-variant hover:bg-surface-container-low p-xs rounded-full block" title="Edit Post">
+                        <span class="material-symbols-outlined text-sm">edit</span>
+                    </a>
+                    <form action="{% url 'posts:delete' pk=post.id %}" method="post" onsubmit="return confirm('Are you sure you want to delete this post?');">
+                        {% csrf_token %}
+                        <button type="submit" class="text-red-500 hover:bg-red-50 p-xs rounded-full flex items-center" title="Delete Post">
+                            <span class="material-symbols-outlined text-sm">delete</span>
+                        </button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+            <p class="font-body-md text-body-md text-on-surface mb-lg whitespace-pre-wrap">{{ post.content }}</p>
+            {% if post.image %}
+            <div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container mb-md">
+                <img alt="Post attachment" class="w-full object-cover max-h-[400px]" src="{{ post.image.url }}"/>
+            </div>
+            {% endif %}
+        </div>
+        <div class="px-lg pb-md border-t border-outline-variant pt-md flex items-center justify-between">
+            <div class="flex gap-sm">
+                <form action="{% url 'likes:toggle_like' post_id=post.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="flex items-center gap-xs px-md py-sm hover:bg-surface-container-low rounded-lg transition-all {% if post.id in liked_post_ids %}text-primary font-bold{% else %}text-on-surface-variant{% endif %}">
+                        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' {% if post.id in liked_post_ids %}1{% else %}0{% endif %};">thumb_up</span>
+                        <span class="font-label-md text-label-md">{{ post.likes_count }}</span>
+                    </button>
+                </form>
+
+                <a href="{% url 'posts:detail' pk=post.id %}" class="flex items-center gap-xs px-md py-sm hover:bg-surface-container-low rounded-lg transition-all text-on-surface-variant no-underline">
+                    <span class="material-symbols-outlined text-[20px]">comment</span>
+                    <span class="font-label-md text-label-md">{{ post.comments_count }}</span>
+                </a>
+            </div>
+
+            <form action="{% url 'posts:save_toggle' pk=post.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="p-sm hover:bg-surface-container-low rounded-lg {% if post.id in saved_post_ids %}text-primary{% else %}text-on-surface-variant{% endif %} flex items-center">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' {% if post.id in saved_post_ids %}1{% else %}0{% endif %};">bookmark</span>
+                </button>
+            </form>
+        </div>
+    </article>
+    {% empty %}
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-xl text-center ambient-card-shadow">
+        <span class="material-symbols-outlined text-4xl text-outline-variant mb-sm">post_add</span>
+        <p class="font-body-md text-body-md text-on-surface-variant">No posts shared by this user yet.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
